@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Seduh | Kedai Kopi Lokal Nyaman & Elegan</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#FCFAF8',   // Very light warm background
+                            beige: '#F5EFE6',   // Secondary background
+                            latte: '#D4B895',   // Accents, buttons
+                            mocha: '#8B6A4F',   // Darker accents
+                            dark: '#2A201A',    // Main text, headings
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(42, 32, 26, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body class="font-sans antialiased selection:bg-brand-latte selection:text-brand-dark">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-brand-cream/90 backdrop-blur-md border-b border-brand-dark/5">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-serif text-2xl font-bold text-brand-dark flex items-center gap-2">
+                <i data-lucide="coffee" class="w-6 h-6 text-brand-mocha"></i>
+                Ruang Seduh
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#beranda" class="text-sm font-medium hover:text-brand-mocha transition-colors">Beranda</a>
+                <a href="#tentang" class="text-sm font-medium hover:text-brand-mocha transition-colors">Tentang Kami</a>
+                <a href="#menu" class="text-sm font-medium hover:text-brand-mocha transition-colors">Menu</a>
+                <a href="#galeri" class="text-sm font-medium hover:text-brand-mocha transition-colors">Galeri</a>
+                <a href="#kontak" class="text-sm font-medium hover:text-brand-mocha transition-colors">Kontak</a>
+            </div>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="#reservasi" class="hidden md:inline-block bg-brand-dark text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-brand-mocha transition-colors">
+                    Reservasi Sekarang
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-brand-dark">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-cream border-b border-brand-dark/10 shadow-lg">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#beranda" class="mobile-link text-base font-medium text-brand-dark">Beranda</a>
+                <a href="#tentang" class="mobile-link text-base font-medium text-brand-dark">Tentang Kami</a>
+                <a href="#menu" class="mobile-link text-base font-medium text-brand-dark">Menu</a>
+                <a href="#galeri" class="mobile-link text-base font-medium text-brand-dark">Galeri</a>
+                <a href="#kontak" class="mobile-link text-base font-medium text-brand-dark">Kontak</a>
+                <a href="#reservasi" class="mobile-link bg-brand-dark text-white text-center px-6 py-3 rounded-full text-sm font-medium mt-2">
+                    Reservasi Sekarang
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative h-screen min-h-[600px] flex items-center justify-center pt-20">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop" alt="Suasana Kedai Kopi" class="w-full h-full object-cover" />
+            <!-- Dark Overlay for text readability -->
+            <div class="absolute inset-0 bg-brand-dark/60"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto reveal">
+            <span class="block text-brand-latte font-medium tracking-widest uppercase text-sm mb-4">Ruang Seduh Coffee</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight">
+                Menyeduh Ketenangan di Setiap Cangkirnya.
+            </h1>
+            <p class="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-light">
+                Nikmati cita rasa biji kopi lokal terbaik dalam suasana hangat yang dirancang khusus untuk kenyamanan Anda, jauh dari hiruk-pikuk kota.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="w-full sm:w-auto bg-brand-latte text-brand-dark px-8 py-4 rounded-full font-semibold hover:bg-white transition-colors">
+                    Lihat Menu
+                </a>
+                <a href="#reservasi" class="w-full sm:w-auto border border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-brand-dark transition-colors">
+                    Pesan Meja
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kedai -->
+    <section id="tentang" class="py-24 bg-brand-cream">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Image -->
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden relative z-10">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071&auto=format&fit=crop" alt="Barista membuat kopi" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-6 -right-6 w-2/3 h-2/3 bg-brand-beige rounded-2xl z-0"></div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 reveal delay-100">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-6 text-brand-dark">Lebih dari sekadar kopi, ini tentang rasa dan kebersamaan.</h2>
+                    <p class="text-brand-dark/70 text-lg mb-6 leading-relaxed">
+                        Berawal dari kecintaan pada biji kopi Nusantara, Ruang Seduh hadir sebagai rumah kedua bagi Anda. Kami percaya bahwa secangkir kopi yang baik harus diiringi dengan suasana yang nyaman dan pelayanan yang hangat.
+                    </p>
+                    <p class="text-brand-dark/70 text-lg mb-8 leading-relaxed">
+                        Kami bekerja sama langsung dengan petani lokal untuk memastikan setiap tetes kopi yang Anda nikmati berasal dari biji pilihan terbaik. Baik untuk bekerja, berbincang, atau sekadar menikmati waktu sendiri, ruang kami selalu terbuka.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-6 border-t border-brand-dark/10">
+                        <div>
+                            <h4 class="font-serif font-bold text-2xl text-brand-mocha mb-1">100%</h4>
+                            <p class="text-sm font-medium text-brand-dark/60 uppercase tracking-wider">Biji Lokal</p>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-2xl text-brand-mocha mb-1">Cozy</h4>
+                            <p class="text-sm font-medium text-brand-dark/60 uppercase tracking-wider">Ambiance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-brand-beige">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-brand-dark">Menu Pilihan Kami</h2>
+                <p class="text-brand-dark/70">Kurasi minuman dan camilan terbaik yang dibuat dengan penuh ketelitian untuk menemani hari Anda.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="filter-btn active bg-brand-dark text-white px-6 py-2 rounded-full text-sm font-medium transition-colors" data-filter="all">Semua</button>
+                <button class="filter-btn bg-white text-brand-dark px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-latte/20 transition-colors shadow-sm" data-filter="signature">Signature</button>
+                <button class="filter-btn bg-white text-brand-dark px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-latte/20 transition-colors shadow-sm" data-filter="kopi">Kopi</button>
+                <button class="filter-btn bg-white text-brand-dark px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-latte/20 transition-colors shadow-sm" data-filter="non-kopi">Non-Kopi</button>
+                <button class="filter-btn bg-white text-brand-dark px-6 py-2 rounded-full text-sm font-medium hover:bg-brand-latte/20 transition-colors shadow-sm" data-filter="makanan">Camilan</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                <!-- Menu items will be injected here via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservasi Section -->
+    <section id="reservasi" class="py-24 bg-brand-cream relative overflow-hidden">
+        <!-- Decorative subtle background element -->
+        <div class="absolute -right-40 -top-40 w-96 h-96 bg-brand-beige rounded-full blur-3xl opacity-50 z-0"></div>
+        <div class="absolute -left-40 -bottom-40 w-96 h-96 bg-brand-latte/20 rounded-full blur-3xl opacity-50 z-0"></div>
+
+        <div class="container mx-auto px-6 md:px-12 relative z-10 flex flex-col lg:flex-row gap-16 items-center">
+            
+            <div class="w-full lg:w-5/12 reveal">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6 text-brand-dark">Pesan Meja Anda</h2>
+                <p class="text-brand-dark/70 text-lg mb-8">
+                    Pastikan tempat favorit Anda tersedia. Silakan isi formulir untuk melakukan reservasi. Kami akan menyiapkan suasana terbaik untuk kedatangan Anda.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-brand-beige p-3 rounded-full text-brand-mocha">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-dark">Jam Operasional</h4>
+                            <p class="text-brand-dark/70 text-sm">Setiap Hari: 08.00 - 22.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="w-full lg:w-7/12 reveal delay-100">
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-soft">
+                    <!-- The Form -->
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-2" for="name">Nama Lengkap *</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark placeholder-brand-dark/40 transition-colors" placeholder="Cth: Budi Santoso">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-2" for="whatsapp">No. WhatsApp *</label>
+                                <input type="tel" id="whatsapp" required class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark placeholder-brand-dark/40 transition-colors" placeholder="Cth: 08123456789">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-2" for="date">Tanggal *</label>
+                                <input type="date" id="date" required class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-2" for="time">Jam *</label>
+                                <input type="time" id="time" required class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-brand-dark mb-2" for="pax">Jumlah Orang *</label>
+                                <select id="pax" required class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark transition-colors text-sm">
+                                    <option value="1-2">1 - 2 Orang</option>
+                                    <option value="3-4">3 - 4 Orang</option>
+                                    <option value="5-6">5 - 6 Orang</option>
+                                    <option value=">6">Lebih dari 6 (Grup)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-brand-dark mb-2" for="notes">Catatan Tambahan</label>
+                            <textarea id="notes" rows="3" class="w-full px-4 py-3 bg-brand-cream border border-brand-dark/10 rounded-xl text-brand-dark placeholder-brand-dark/40 transition-colors resize-none" placeholder="Permintaan khusus (opsional)"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-dark text-white font-semibold py-4 rounded-xl hover:bg-brand-mocha transition-colors flex justify-center items-center gap-2">
+                            Konfirmasi Reservasi
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="success-message" class="hidden text-center py-10">
+                        <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="check-circle" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-brand-dark mb-2">Reservasi Berhasil!</h3>
+                        <p class="text-brand-dark/70 mb-6">Terima kasih. Kami telah menerima permintaan reservasi Anda. Tim kami akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi akhir.</p>
+                        <button id="reset-btn" class="text-brand-mocha font-medium hover:text-brand-dark transition-colors underline">Buat reservasi baru</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Suasana -->
+    <section id="galeri" class="py-24 bg-brand-beige">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark">Ruang & Momen</h2>
+                <a href="#" class="hidden sm:flex items-center gap-2 text-brand-mocha hover:text-brand-dark font-medium transition-colors">
+                    Lihat Instagram <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- CSS Grid for Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 reveal">
+                <div class="col-span-2 row-span-2 group overflow-hidden rounded-2xl relative aspect-square md:aspect-auto">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=2071&auto=format&fit=crop" alt="Interior Cafe" class="gallery-img w-full h-full object-cover absolute inset-0">
+                    <div class="absolute inset-0 bg-brand-dark/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <p class="text-white font-serif italic text-lg">Sudut Tenang</p>
+                    </div>
+                </div>
+                <div class="col-span-2 md:col-span-1 group overflow-hidden rounded-2xl relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=2037&auto=format&fit=crop" alt="Latte Art" class="gallery-img w-full h-full object-cover absolute inset-0">
+                </div>
+                <div class="col-span-2 md:col-span-1 group overflow-hidden rounded-2xl relative aspect-square">
+                    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=2070&auto=format&fit=crop" alt="Suasana Sore" class="gallery-img w-full h-full object-cover absolute inset-0">
+                </div>
+                <div class="col-span-2 group overflow-hidden rounded-2xl relative aspect-[2/1]">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=2070&auto=format&fit=crop" alt="Pour over coffee" class="gallery-img w-full h-full object-cover absolute inset-0">
+                </div>
+            </div>
+            
+            <a href="#" class="sm:hidden mt-8 flex justify-center items-center gap-2 text-brand-mocha font-medium transition-colors">
+                Lihat lebih banyak di Instagram <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="py-24 bg-brand-cream">
+        <div class="container mx-auto px-6 md:px-12">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-brand-dark mb-16 reveal">Kata Mereka</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft">
+                    <div class="flex text-yellow-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark/80 italic mb-6 leading-relaxed">
+                        "Tempatnya beneran cozy banget buat wfc. Kopinya enak, apalagi Kopi Susu Signature-nya. Pelayanannya juga super ramah. Bakal jadi spot favorit sih."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-beige rounded-full flex items-center justify-center font-bold text-brand-mocha">A</div>
+                        <div>
+                            <h5 class="font-bold text-brand-dark text-sm">Andini P.</h5>
+                            <span class="text-xs text-brand-dark/50">Mahasiswa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft">
+                    <div class="flex text-yellow-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark/80 italic mb-6 leading-relaxed">
+                        "Desain interiornya warm minimalis persis selera saya. Tenang buat ngobrol santai. V60 beans lokalnya patut diacungi jempol. Recommended!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-beige rounded-full flex items-center justify-center font-bold text-brand-mocha">D</div>
+                        <div>
+                            <h5 class="font-bold text-brand-dark text-sm">Dimas R.</h5>
+                            <span class="text-xs text-brand-dark/50">Pekerja Kreatif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-soft">
+                    <div class="flex text-yellow-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-brand-dark/80 italic mb-6 leading-relaxed">
+                        "Udah sering kesini buat akhir pekan. Selain kopinya, pastry-nya juga fresh. Suka banget sama suasananya yang nggak terlalu bising."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-brand-beige rounded-full flex items-center justify-center font-bold text-brand-mocha">S</div>
+                        <div>
+                            <h5 class="font-bold text-brand-dark text-sm">Siti H.</h5>
+                            <span class="text-xs text-brand-dark/50">Penikmat Kopi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="kontak" class="bg-brand-dark text-brand-cream pt-20 pb-10">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="font-serif text-3xl font-bold text-white flex items-center gap-2 mb-6">
+                        <i data-lucide="coffee" class="w-8 h-8 text-brand-latte"></i>
+                        Ruang Seduh
+                    </a>
+                    <p class="text-white/70 mb-6 font-light">
+                        Menyajikan kehangatan lokal dalam setiap cangkir dengan ruang yang menenangkan.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-latte hover:text-brand-dark transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-latte hover:text-brand-dark transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="font-serif font-bold text-xl mb-6 text-white">Hubungi Kami</h4>
+                    <ul class="space-y-4 text-white/70">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-latte shrink-0 mt-1"></i>
+                            <span>Jl. Kopi Harapan No. 42,<br>Kecamatan Senja, Kota Bandung<br>Jawa Barat 40111</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand-latte shrink-0"></i>
+                            <span>083190015970 (WA)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Navigasi -->
+                <div>
+                    <h4 class="font-serif font-bold text-xl mb-6 text-white">Navigasi</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#beranda" class="text-white/70 hover:text-brand-latte transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="text-white/70 hover:text-brand-latte transition-colors">Tentang Kami</a></li>
+                        <li><a href="#menu" class="text-white/70 hover:text-brand-latte transition-colors">Menu Utama</a></li>
+                        <li><a href="#galeri" class="text-white/70 hover:text-brand-latte transition-colors">Galeri</a></li>
+                    </ul>
+                </div>
+
+                <!-- Maps (Placeholder) -->
+                <div>
+                    <h4 class="font-serif font-bold text-xl mb-6 text-white">Lokasi</h4>
+                    <div class="w-full h-32 bg-white/5 rounded-xl overflow-hidden relative group cursor-pointer border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" alt="Map placeholder" class="w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="bg-brand-dark/80 px-4 py-2 rounded-full text-sm flex items-center gap-2 border border-white/20">
+                                Buka di Google Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
+                <p>&copy; 2026 Ruang Seduh Coffee. Hak cipta dilindungi.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactivity -->
+    <script src="Bagian.js"></script>
+</body>
+</html>
